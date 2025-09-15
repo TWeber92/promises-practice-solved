@@ -19,8 +19,15 @@
  *          }
  */
 
-export function parsePromised() {
-  // Your code goes here...
+export function parsePromised(json) {
+  return new Promise((res, rej) => {
+    try {
+      const parsed = JSON.parse(json);
+      res(parsed);
+    } catch (err) {
+      rej(err);
+    }
+  });
 }
 
 /**
@@ -30,8 +37,8 @@ export function parsePromised() {
  * * logs the message property of the error object
  */
 
-export function onReject() {
-  // Your code goes here...
+export function onReject(err) {
+  console.log(err.message);
 }
 
 /**
@@ -46,8 +53,10 @@ export function onReject() {
  * Example: export const promiseHandler = () => return <your code>
  */
 
-export const handlePromise = () => {
-  // Your code goes here...
+export const handlePromise = (promise) => {
+  return promise
+    .then((val) => val)
+    .catch((reason) => (reason.message ? onReject(reason) : reason));
 };
 
 // === TEST YOURSELF ===
